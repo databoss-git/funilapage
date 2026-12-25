@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page Per Section — Internal Scroll Support</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="top-nav">
+    <div class="container nav-wrap">
+      <button type="button" class="logo" data-goto="0">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M8 14L12.5 18.5L20 9.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Slides<strong>Clean</strong></span>
+      </button>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link active" data-goto="0">Beranda</button>
+        <button type="button" class="nav-link" data-goto="1">Fitur</button>
+        <button type="button" class="nav-link" data-goto="2">Showcase</button>
+        <button type="button" class="nav-link" data-goto="3">Harga</button>
+        <button type="button" class="nav-link" data-goto="4">Kontak</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti Tema">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" data-goto="4">Mulai Sekarang</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Side Slide Indicator Dots -->
+  <aside class="side-dots" aria-label="Indikator Section">
+    <button type="button" class="dot-btn active" data-goto="0" title="Beranda" aria-label="Section 1"></button>
+    <button type="button" class="dot-btn" data-goto="1" title="Fitur" aria-label="Section 2"></button>
+    <button type="button" class="dot-btn" data-goto="2" title="Showcase" aria-label="Section 3"></button>
+    <button type="button" class="dot-btn" data-goto="3" title="Harga" aria-label="Section 4"></button>
+    <button type="button" class="dot-btn" data-goto="4" title="Kontak" aria-label="Section 5"></button>
+  </aside>
+
+  <!-- Bottom Prev / Next Controls -->
+  <div class="stage-controls" aria-label="Kontrol Navigasi Section">
+    <span id="sectionCounter" class="counter">01 / 05</span>
+    <div class="arrows">
+      <button type="button" id="prevBtn" class="arrow-btn" aria-label="Section Sebelumnya" disabled>↑</button>
+      <button type="button" id="nextBtn" class="arrow-btn" aria-label="Section Berikutnya">↓</button>
+    </div>
+  </div>
+
+  <!-- Viewport Stage: Tidak berpindah section lewat scroll, namun isi tiap section bisa di-scroll jika tinggi melebihi layar -->
+  <main class="stage-viewport" id="stageViewport">
+
+    <!-- SECTION 1: Hero -->
+    <section class="slide active" data-index="0" style="--bg-img: url('assets/img/background/img-09.svg');">
+      <div class="slide-bg" aria-hidden="true"></div>
+      <div class="slide-overlay" aria-hidden="true"></div>
+
+      <div class="slide-scroll">
+        <div class="container slide-inner hero-layout">
+          <div class="hero-copy anim-item">
+            <span class="eyebrow">Single-Viewport Deck • Smart Internal Scroll</span>
+            <h1>Navigasi Per Section yang Fokus, Aman di Layar Ponsel.</h1>
+            <p>
+              Perpindahan antar-section tetap terkunci pada tombol navigasi, sementara jika konten di dalam satu section lebih panjang dari layar (seperti di ponsel), bagian tersebut otomatis dapat di-scroll dengan nyaman.
+            </p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" data-goto="1">Jelajahi Fitur →</button>
+              <a href="#videoModal" class="btn btn-ghost">
+                <span class="play-badge">▶</span> Tonton Demo
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual anim-item delay-1">
+            <div class="glass-card mockup-card">
+              <div class="mockup-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mockup-body">
+                <div class="stat-row">
+                  <div class="stat-pill">
+                    <small>Antar Section</small>
+                    <strong>Locked (No Scroll)</strong>
+                  </div>
+                  <div class="stat-pill">
+                    <small>Dalam Section</small>
+                    <strong>Auto Scrollable</strong>
+                  </div>
+                </div>
+                <div class="chart-bars">
+                  <div style="--h: 48%"></div>
+                  <div style="--h: 72%"></div>
+                  <div style="--h: 60%"></div>
+                  <div style="--h: 94%"></div>
+                  <div style="--h: 82%"></div>
+                </div>
+                <p class="mockup-caption">Lapisan <code>.slide-bg</code> tetap diam di tempat saat isi di dalam section di-scroll.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Fitur -->
+    <section class="slide" data-index="1" style="--bg-img: url('assets/img/background/img-14.svg');">
+      <div class="slide-bg" aria-hidden="true"></div>
+      <div class="slide-overlay" aria-hidden="true"></div>
+
+      <div class="slide-scroll">
+        <div class="container slide-inner">
+          <div class="section-head anim-item">
+            <span class="eyebrow">Keunggulan Arsitektur</span>
+            <h2>Konten Panjang Tetap Terbaca Utuh di Mobile</h2>
+            <p>Tidak ada elemen yang terpotong di layar kecil maupun mode landscape ponsel.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="glass-card feature-item anim-item delay-1">
+              <div class="icon-box">🎯</div>
+              <h3>Section Terkunci</h3>
+              <p>Menggulir sampai batas bawah section tidak akan secara tidak sengaja memindahkan pengguna ke section berikutnya.</p>
+            </article>
+
+            <article class="glass-card feature-item anim-item delay-2">
+              <div class="icon-box">📱</div>
+              <h3>Scroll Internal Mandiri</h3>
+              <p>Kontainer <code>.slide-scroll</code> menggunakan <code>overflow-y: auto</code> dan <code>overscroll-behavior: contain</code> untuk guliran halus.</p>
+            </article>
+
+            <article class="glass-card feature-item anim-item delay-3">
+              <div class="icon-box">🖼️</div>
+              <h3>Background Tetap Stabil</h3>
+              <p>Gambar latar menempel pada <code>.slide</code> sehingga tidak ikut bergeser saat konten di dalamnya di-scroll.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Showcase (Pure CSS Tabs) -->
+    <section class="slide" data-index="2" style="--bg-img: url('assets/img/background/img-15.svg');">
+      <div class="slide-bg" aria-hidden="true"></div>
+      <div class="slide-overlay" aria-hidden="true"></div>
+
+      <div class="slide-scroll">
+        <div class="container slide-inner">
+          <div class="section-head anim-item">
+            <span class="eyebrow">Tampilan Produk</span>
+            <h2>Galeri Interaktif Tanpa Library Tambahan</h2>
+            <p>Pilih tab di bawah untuk mengganti pratinjau komponen menggunakan kontrol CSS murni.</p>
+          </div>
+
+          <div class="css-tabs anim-item delay-1">
+            <input type="radio" name="showcase" id="tab1" checked />
+            <input type="radio" name="showcase" id="tab2" />
+            <input type="radio" name="showcase" id="tab3" />
+
+            <div class="tab-labels">
+              <label for="tab1">01. Dashboard Analitik</label>
+              <label for="tab2">02. Aplikasi Mobile</label>
+              <label for="tab3">03. Sistem Desain</label>
+            </div>
+
+            <div class="tab-panels">
+              <div class="panel panel-1 glass-card">
+                <div class="panel-content">
+                  <h3>Dashboard Real-Time</h3>
+                  <p>Visualisasi metrik utama dalam satu layar bersih dengan hierarki tipografi tegas dan kontras tinggi.</p>
+                  <ul class="check-list">
+                    <li>Tata letak berbasis CSS Grid presisi</li>
+                    <li>Animasi transisi halus pada setiap panel</li>
+                    <li>Latar belakang per section mudah diganti</li>
+                  </ul>
+                </div>
+                <div class="panel-preview gradient-1">
+                  <span>UI Preview 01</span>
+                </div>
+              </div>
+
+              <div class="panel panel-2 glass-card">
+                <div class="panel-content">
+                  <h3>Adaptif di Layar Ponsel</h3>
+                  <p>Saat dibuka di perangkat mobile, kartu pratinjau tetap ditampilkan utuh dan dapat di-scroll di dalam section.</p>
+                  <ul class="check-list">
+                    <li>Menggunakan satuan dinamis <code>100dvh</code></li>
+                    <li>Reset posisi scroll ke atas saat pindah section</li>
+                    <li>Performa ringan tanpa library eksternal</li>
+                  </ul>
+                </div>
+                <div class="panel-preview gradient-2">
+                  <span>UI Preview 02</span>
+                </div>
+              </div>
+
+              <div class="panel panel-3 glass-card">
+                <div class="panel-content">
+                  <h3>Token Warna & Background</h3>
+                  <p>Cukup ubah atribut <code>--bg-img</code> pada masing-masing <code>&lt;section&gt;</code> untuk memasang foto latar baru.</p>
+                  <ul class="check-list">
+                    <li>Overlay otomatis menjaga keterbacaan teks</li>
+                    <li>Struktur kode HTML & CSS bersih</li>
+                    <li>JavaScript minimal hanya untuk perpindahan state</li>
+                  </ul>
+                </div>
+                <div class="panel-preview gradient-3">
+                  <span>UI Preview 03</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Paket Harga -->
+    <section class="slide" data-index="3" style="--bg-img: url('assets/img/background/img-85.svg');">
+      <div class="slide-bg" aria-hidden="true"></div>
+      <div class="slide-overlay" aria-hidden="true"></div>
+
+      <div class="slide-scroll">
+        <div class="container slide-inner">
+          <div class="section-head anim-item">
+            <span class="eyebrow">Paket & Lisensi</span>
+            <h2>Pilih Skala yang Sesuai Kebutuhan Anda</h2>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="glass-card price-card anim-item delay-1">
+              <h3>Starter</h3>
+              <div class="price">Gratis <span>/ selamanya</span></div>
+              <p>Cocok untuk portofolio pribadi dan presentasi produk ringkas.</p>
+              <ul class="check-list">
+                <li>5 Section Layar Penuh</li>
+                <li>Internal Scroll Otomatis di Mobile</li>
+                <li>Kode HTML & CSS Bersih</li>
+              </ul>
+              <button type="button" class="btn btn-ghost full-w" data-goto="4">Gunakan Paket</button>
+            </div>
+
+            <div class="glass-card price-card featured anim-item delay-2">
+              <span class="popular-badge">Paling Populer</span>
+              <h3>Pro Studio</h3>
+              <div class="price">Rp 299rb <span>/ proyek</span></div>
+              <p>Untuk startup dan tim produk yang membutuhkan tampilan presentasi interaktif.</p>
+              <ul class="check-list">
+                <li>Navigasi Multi-Section Instan</li>
+                <li>Modal Video & Tab Interaktif CSS</li>
+                <li>Dukungan Dark Mode & Light Mode</li>
+              </ul>
+              <button type="button" class="btn btn-primary full-w" data-goto="4">Pilih Pro Studio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Kontak -->
+    <section class="slide" data-index="4" style="--bg-img: url('assets/img/background/img-89.svg');">
+      <div class="slide-bg" aria-hidden="true"></div>
+      <div class="slide-overlay" aria-hidden="true"></div>
+
+      <div class="slide-scroll">
+        <div class="container slide-inner">
+          <div class="glass-card contact-wrapper anim-item">
+            <div class="contact-info">
+              <span class="eyebrow">Hubungi Kami</span>
+              <h2>Siap Meluncurkan Halaman Anda?</h2>
+              <p>Kirim pesan singkat untuk kolaborasi, pertanyaan teknis, atau kustomisasi desain lebih lanjut.</p>
+              <div class="store-badges">
+                <button type="button" class="badge-pill" data-goto="0">↺ Kembali ke Section 1</button>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <div class="field">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" name="name" placeholder="Nama Anda" required />
+              </div>
+              <div class="field">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@domain.com" required />
+              </div>
+              <div class="field">
+                <label for="message">Pesan</label>
+                <textarea id="message" name="message" rows="3" placeholder="Ceritakan kebutuhan proyek Anda..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary full-w">Kirim Pesan</button>
+              <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Video Pure CSS (:target) -->
+  <div id="videoModal" class="css-modal">
+    <a href="#" class="modal-overlay" aria-label="Tutup Modal"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close" aria-label="Tutup">&times;</a>
+      <h3>Pratinjau Interaksi & Animasi</h3>
+      <p>Modal ini dibuka dan ditutup murni menggunakan selector CSS <code>:target</code> tanpa JavaScript.</p>
+      <div class="demo-stage">
+        <div class="pulse-circle"></div>
+        <span>60 FPS Pure CSS Animation</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
